@@ -20,3 +20,12 @@
 - **Tested** Seven adversarial tests covering constraint violations and DELETE behaviours
 
 - **Documented** Recorded the reasoning behind the confgigured referential actions (DELETE, CASCADE, RESTRICT)
+
+## Week 1 Day 3 - 3VL & Seeding NULLs
+
+- **Implemented** 03_three_valued_logic_lab.sql to build T/F/U intuition & 04_seed_edge_cases.sql to populate my five tables with data, including NULL edge cases.
+
+- **Tested** 3VL matrix to see which commands produce which values and understand how operators affect the output. CHECK versus WHERE asymmetry, the behaviour of COALESCE and NULLIF and introduced myself to missing relationships using LEFT JOIN.
+
+- **Documented** CHECK accepts UNKNOWNs as it assumes innocent until proven guilty. _However_, WHERE conditionals only accept rows which evasluate to TRUE.
+  A Check is not always enough and NOT NULL should be used when missing values are prohibited.
