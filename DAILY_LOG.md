@@ -29,3 +29,14 @@
 
 - **Documented** CHECK accepts UNKNOWNs as it assumes innocent until proven guilty. _However_, WHERE conditionals only accept rows which evasluate to TRUE.
   A Check is not always enough and NOT NULL should be used when missing values are prohibited.
+
+## Week 1 Day 4 - NULL Traps: NOT IN, NOT EXISTS...
+
+- **Implemented** _05_null_and_not_exists_verification.sql_ to develop my understanding of NULL traps and safe NULL handling, using queries from existing 5 seeded tables.
+
+- **Tested** The difference in behaviour between NOT IN and NOT EXISTS and the difference in behaviour between '<>' and 'IS DISTINCT FROM'.
+  Also how ORDER BY outputs are structured by default and with NULLS LAST handling.
+
+- **Documented** NOT IN drops all rows when compared to a single NULL value.
+  NOT EXISTS checks whether the inner query returns any rows, comparisons against NULL produce UNKNOWN so those rows don't pass the inner WHERE condition.
+  Additionally documented that by default, NULL values are placed before any non-NULL value, therefore NULLS LAST is necessary to push NULL values to the bottom.
