@@ -78,7 +78,7 @@ customer_id → customer_tier
 
 **Composite primary key:** (order_id, product_id)
 
-fFinally I need to introduce a payment table documenting a record of financial transactions associated with an order such as the payment method and amount.
+Finally I need to introduce a payment table documenting a record of financial transactions associated with an order, examples such as the payment method and amount.
 
 One order might be split across multiple payment methods.
 
@@ -91,5 +91,6 @@ One order might be split across multiple payment methods.
 | payment_method | -   | Card? cash?                               |
 | payment_amount | -   | How much was paid by this specific method |
 
-the foreign key belongs in Payments rather than Orders because it links a payment back to a specific order.
-if I put payment ID inside orders I'd need multiple payment ID columns to represent multiple payments, or repeat the order information across multiple rows.
+The foreign key belongs in Payments rather than Orders because it links a payment back to a specific order.
+
+if I put payment ID inside orders I'd need multiple payment ID columns to represent multiple payments, or I would have to repeat the order information across multiple rows.

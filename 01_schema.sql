@@ -125,3 +125,16 @@ CREATE TABLE payments (
     CONSTRAINT ck_payments_method
     CHECK (method IN ('card', 'bank_transfer', 'wallet'))
 );
+
+CREATE INDEX idx_orders_customer_id
+ON orders(customer_id);
+
+CREATE INDEX idx_order_items_product_id
+ON order_items(product_id);
+
+CREATE INDEX idx_payments_order_id
+ON payments(order_id);
+
+CREATE UNIQUE INDEX uq_payments_gateway_ref_not_null
+ON payments(gateway_ref)
+WHERE gateway_ref IS NOT NULL;

@@ -40,3 +40,11 @@
 - **Documented** NOT IN drops all rows when compared to a single NULL value.
   NOT EXISTS checks whether the inner query returns any rows, comparisons against NULL produce UNKNOWN so those rows don't pass the inner WHERE condition.
   Additionally documented that by default, NULL values are placed before any non-NULL value, therefore NULLS LAST is necessary to push NULL values to the bottom.
+
+## Week 1 Day 5 - Production Hardening & Blind Recall
+
+- **Implemented:** Added explicit indexes on `orders.customer_id`, `order_items.product_id` and `payments.order_id`. Created a partial unique index on `payments.gateway_ref`, allowing multiple NULL values while enforcing uniqueness on non-NULL references.
+
+- **Automated:** Created an executable `reset_and_verify.sh` runner using Bash error handling (`set -euo pipefail`) and PostgreSQL execution flags (`-X` and `ON_ERROR_STOP=1`). Successfully automated schema creation, edge-case seeding and SQL verification.
+
+- **Tested:** Inspected the compiled schema using `pg_dump --schema-only` and verified foreign-key indexes and constraints using `\d+`. Completed the closed-book blind recall exercise, independently reproducing a three-table schema, referential actions and NULL-handling queries.
